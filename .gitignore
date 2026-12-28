@@ -1,0 +1,12 @@
+# Raw client WhatsApp folder: includes photos of identifiable guests; not used by the site
+Assets from Clients/
+
+# Unused leftover export
+assets/images/house-stone-steps-1600.*
+
+# System and tool files
+.claude/
+__pycache__/
+Thumbs.db
+desktop.ini
+.DS_Store

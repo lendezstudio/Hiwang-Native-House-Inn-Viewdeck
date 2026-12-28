@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Request to Book | Hiwang Native House Inn and Viewdeck, Banaue</title>
+<meta name="description" content="Request a stay in an Ifugao native house, a Banaue tour, an airport shuttle or a transfer in one form. Our team replies to confirm availability and payment.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Request to Book | Hiwang Native House Inn and Viewdeck, Banaue">
+<meta property="og:description" content="Request a stay in an Ifugao native house, a Banaue tour, an airport shuttle or a transfer in one form. Our team replies to confirm availability and payment.">
+<meta property="og:image" content="assets/images/hero-sunrise-wide-1280.jpg">
+<meta name="theme-color" content="#060c22">
+<link rel="icon" type="image/png" href="assets/images/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Mulish:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header always-solid">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="Hiwang Native House Inn and Viewdeck, home">
+      <img src="assets/images/logo-white.png" alt="" width="559" height="544">
+      <span>Hiwang<small>Native House Inn &amp; Viewdeck</small></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="stay.html">Stay</a><a href="tours.html">Tours</a><a href="transfers.html">Transfers</a><a href="explore.html">Explore</a><a href="story.html">Our Story</a>
+      <a class="btn btn-amber" href="book.html">Request to Book</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="page-intro tone-dawn on-light" style="padding-bottom:1.5rem">
+  <div class="wrap">
+    <span class="eyebrow">Request to Book</span>
+    <span class="contour short" aria-hidden="true"></span>
+    <h1>Tell us what you’d like, in one request</h1>
+    <p class="lead narrow">A stay, a tour, a transfer or a photoshoot, or all of them together. Our team reads every request and replies to confirm availability and payment details.</p>
+  </div>
+</section>
+
+<section class="section tone-morning on-light" style="padding-top:2rem">
+  <div class="wrap form-shell">
+    <div>
+      <form id="booking-form" novalidate>
+        <div class="form-errors" id="form-errors" role="alert" aria-live="assertive" tabindex="-1"></div>
+
+        <fieldset>
+          <legend>What do you need?</legend>
+          <div class="choices" role="group" aria-describedby="need-err">
+            <label class="choice"><input type="checkbox" name="need" value="stay"><span>A stay in a native house</span></label>
+            <label class="choice"><input type="checkbox" name="need" value="tour"><span>A tour</span></label>
+            <label class="choice"><input type="checkbox" name="need" value="transfer"><span>A transfer or shuttle</span></label>
+            <label class="choice"><input type="checkbox" name="need" value="shoot"><span>A photoshoot or filming</span></label>
+          </div>
+          <span class="error" id="need-err" hidden></span>
+        </fieldset>
+
+        <fieldset>
+          <legend>About you</legend>
+          <div class="row-2">
+            <div class="field"><label for="f-name">Full name</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
+            <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+          </div>
+          <div class="row-2">
+            <div class="field"><label for="f-wa">WhatsApp number <span class="hint">Include your country code, for example +44 7700 900123</span></label><input id="f-wa" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" placeholder="+" required></div>
+            <div class="field"><label for="f-country">Country <span class="hint">Where you’re travelling from</span></label><input id="f-country" name="country" type="text" list="countries" autocomplete="country-name" required><datalist id="countries"><option value="Philippines"></option><option value="United States"></option><option value="Canada"></option><option value="United Kingdom"></option><option value="Ireland"></option><option value="Germany"></option><option value="France"></option><option value="Netherlands"></option><option value="Belgium"></option><option value="Switzerland"></option><option value="Austria"></option><option value="Spain"></option><option value="Portugal"></option><option value="Italy"></option><option value="Denmark"></option><option value="Sweden"></option><option value="Norway"></option><option value="Finland"></option><option value="Poland"></option><option value="Czechia"></option><option value="Hungary"></option><option value="Greece"></option><option value="Australia"></option><option value="New Zealand"></option><option value="Japan"></option><option value="South Korea"></option><option value="China"></option><option value="Taiwan"></option><option value="Hong Kong"></option><option value="Singapore"></option><option value="Malaysia"></option><option value="Thailand"></option><option value="Vietnam"></option><option value="Indonesia"></option><option value="India"></option><option value="Israel"></option><option value="United Arab Emirates"></option><option value="Saudi Arabia"></option><option value="Qatar"></option><option value="Mexico"></option><option value="Brazil"></option><option value="Argentina"></option><option value="Chile"></option><option value="South Africa"></option></datalist></div>
+          </div>
+          <div class="field" style="max-width:14rem"><label for="f-guests">Number of guests</label><input id="f-guests" name="guests" type="number" min="1" max="60" inputmode="numeric" required></div>
+        </fieldset>
+
+        <fieldset data-for="stay" hidden>
+          <legend>Your stay</legend>
+          <div class="row-2">
+            <div class="field"><label for="f-in">Check-in date <span class="hint">Check-in is 10 to 11 AM</span></label><input id="f-in" name="checkin" type="date"></div>
+            <div class="field"><label for="f-out">Check-out date <span class="hint">Check-out is 9 AM</span></label><input id="f-out" name="checkout" type="date"></div>
+          </div>
+          <div class="field" style="max-width:14rem"><label for="f-houses">Number of houses <span class="hint">Each house is for 1 to 4 guests</span></label><input id="f-houses" name="houses" type="number" min="1" max="20" inputmode="numeric"></div>
+          <p class="small muted" id="stay-estimate" aria-live="polite"></p>
+        </fieldset>
+
+        <fieldset data-for="tour" hidden>
+          <legend>Your tour</legend>
+          <div class="row-2">
+            <div class="field"><label for="f-route">Tour route</label>
+              <select id="f-route" name="route">
+                <option value="">Choose a route</option>
+                <option value="1">Route 1: Batad</option>
+                <option value="2">Route 2: Hapao</option>
+                <option value="3">Route 3</option>
+                <option value="combo">Combine two or more routes</option>
+              </select></div>
+            <div class="field"><label for="f-tourdate">Preferred tour date <span class="hint">Optional</span></label><input id="f-tourdate" name="tourDate" type="date"></div>
+          </div>
+        </fieldset>
+
+        <fieldset data-for="transfer" hidden>
+          <legend>Your transfer</legend>
+          <div class="row-2">
+            <div class="field"><label for="f-service">Type of transfer</label>
+              <select id="f-service" name="service">
+                <option value="">Choose one</option>
+                <option value="airport">Airport shuttle</option>
+                <option value="rent">Shuttle for rent</option>
+                <option value="luzon">Transfer to a point in Luzon</option>
+              </select></div>
+            <div class="field"><label for="f-tdate">Travel date</label><input id="f-tdate" name="transferDate" type="date"></div>
+          </div>
+          <div class="row-2">
+            <div class="field"><label for="f-pickup">Pickup point <span class="hint">An airport, hotel or town</span></label><input id="f-pickup" name="pickup" type="text"></div>
+            <div class="field"><label for="f-dest">Destination</label><input id="f-dest" name="destination" type="text"></div>
+          </div>
+        </fieldset>
+
+        <fieldset data-for="shoot" hidden>
+          <legend>Your photoshoot or filming</legend>
+          <div class="row-2">
+            <div class="field"><label for="f-shoot">Type</label>
+              <select id="f-shoot" name="shootType">
+                <option value="">Choose one</option>
+                <option value="Photoshoot">Photoshoot</option>
+                <option value="Video filming">Video filming</option>
+              </select></div>
+            <div class="field"><label for="f-sdate">Preferred date</label><input id="f-sdate" name="shootDate" type="date"></div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Anything else?</legend>
+          <div class="field"><label for="f-msg">Message <span class="hint">Optional: questions, flight details, special plans</span></label><textarea id="f-msg" name="message" maxlength="1500"></textarea></div>
+        </fieldset>
+
+        <p class="request-note">This is a request, not a confirmed booking. Our team will reply to confirm availability and payment details.</p>
+        <p class="small muted">Before you send: full payment is required before a booking is confirmed, and payments are non-refundable. A one-time rebooking costs 30% of the total stay. <a href="stay.html#policy">Read the booking policy</a>.</p>
+        <button class="btn btn-amber" type="submit" style="margin-top:.5rem">Review my request</button>
+      </form>
+
+      <div id="booking-summary" class="summary" hidden tabindex="-1" aria-live="polite">
+        <span class="eyebrow">Your request</span>
+        <h2 style="font-size:clamp(1.7rem,3vw,2.3rem)">Check your details, then send</h2>
+        <dl id="summary-list"></dl>
+        <p class="request-note">This is a request, not a confirmed booking. Our team will reply to confirm availability and payment details.</p>
+        <div class="btn-row" style="margin-top:1.5rem">
+          <a class="btn btn-amber" id="send-whatsapp" href="#" target="_blank" rel="noopener">Send on WhatsApp</a>
+          <a class="btn btn-ghost" id="send-email" href="#">Send by email</a>
+          <button class="btn btn-ghost" type="button" id="edit-request">Edit my request</button>
+        </div>
+        <p class="small muted" style="margin-top:1.2rem">WhatsApp and email open with your message already written. Nothing is sent until you press send there.</p>
+      </div>
+    </div>
+
+    <aside class="form-aside">
+      <div class="policy">
+        <h3>At a glance</h3>
+        <ul>
+          <li>&#8369;2,400 per native house per night, for 1 to 4 guests</li>
+          <li>Check-in 10 to 11 AM, check-out 9 AM</li>
+          <li><span class="key">Full payment before confirmation</span></li>
+          <li><span class="key">Non-refundable</span>; one-time rebooking at 30% of the total stay</li>
+          <li>Bank transfer (BPI) or GCash</li>
+        </ul>
+        <p class="small" style="margin:0">Prefer to talk first? <a data-whatsapp="Hello Hiwang, I have a question before booking." href="#">Message us on WhatsApp</a>.</p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="assets/images/logo-white.png" alt="Hiwang Native House Inn and View Deck logo" width="559" height="544" loading="lazy">
+        <p>Century-old Ifugao native houses above the Banaue rice terraces, cared for by one family business since the 1980s.</p>
+        <p class="small">Banaue, Ifugao 3601, Philippines<br>1,338.6 m above sea level</p>
+      </div>
+      <div>
+        <h4>Plan your stay</h4>
+        <ul>
+          <li><a href="stay.html">Stay and rates</a></li>
+          <li><a href="tours.html">Banaue tour routes</a></li>
+          <li><a href="transfers.html">Airport shuttles and transfers</a></li>
+          <li><a href="explore.html">Viewdeck, museum and restaurant</a></li>
+          <li><a href="story.html">History, Mission and Vision</a></li>
+          <li><a href="book.html">Request to Book</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li>WhatsApp: <a data-whatsapp href="book.html"><span data-phone>+63 921 642 8704</span></a></li>
+          <li>Email: <a data-email href="mailto:hiwangvillage@gmail.com">hiwangvillage@gmail.com</a></li>
+          <li><a href="https://www.facebook.com/Hiwangnativehouseinn" target="_blank" rel="noopener">Facebook</a></li>
+        </ul>
+        <p class="small" style="margin-top:1.2rem">Check-in 10 to 11 AM<br>Check-out 9 AM</p>
+      </div>
+    </div>
+    <div class="footer-base">
+      <span>&copy; <span data-year>2026</span> Hiwang Native House Inn and Viewdeck</span>
+      <span>Accredited by the Department of Tourism, Cordillera Administrative Region</span>
+    </div>
+  </div>
+</footer>
+<div class="mobile-bar" aria-label="Quick contact">
+  <a class="btn btn-amber" href="book.html">Request to Book</a>
+  <a class="btn btn-ghost" data-whatsapp href="book.html">WhatsApp</a>
+</div>
+<script src="js/config.js"></script>
+<script src="js/site.js"></script>
+<script src="js/booking.js"></script>
+</body>
+</html>

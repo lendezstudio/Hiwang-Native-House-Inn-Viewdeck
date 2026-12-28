@@ -1,0 +1,75 @@
+"""Prepare site images from assets/original -> assets/images.
+Light, consistent edit: crop out overlays/people, mild denoise, gentle saturation
+pullback, Lanczos resize (max 1.5x upscale), light unsharp. WebP + JPG at several widths.
+Run:  python tools/process_images.py
+"""
+import os, json
+import numpy as np, cv2
+from PIL import Image, ImageEnhance, ImageFilter, ImageOps
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SRC = os.path.join(ROOT, 'assets', 'original')
+OUT = os.path.join(ROOT, 'assets', 'images')
+
+# name: (source, crop box as fractions (l,t,r,b), widths, saturation)
+JOBS = {
+  'hero-sunrise-wide':  ('22-sunrise-houses-caption.jpg', (0, 0, 1, 800/960), [800, 1280, 1920], 0.92),
+  'hero-sunrise-tall':  ('22-sunrise-houses-caption.jpg', (110/1280, 0, 710/1280, 1), [480, 720, 900], 0.92),
+  'sunrise-ridges':     ('21-sunrise-ridges-caption.jpg', (0, 0, 1, 800/960), [800, 1280, 1600], 0.92),
+  'sunrise-flare':      ('20-sunrise-flare-caption.jpg', (0, 0, 1, 840/960), [800, 1280], 0.9),
+  'house-garden':       ('17-house-garden.jpg', (0, 0, 1, 1), [640, 1280, 1600], 0.86),
+  'house-sea-of-clouds':('18-house-sea-of-clouds.jpg', (0, 0, 1, 1), [640, 1080, 1400], 0.86),
+  'houses-path':        ('19-houses-path.jpg', (0, 0, 1, 1), [640, 1280, 1600], 0.86),
+  'house-stone-steps':  ('14-house-stone-steps.jpg', (0, 0, 1, 1), [640, 1280], 0.86),
+  'houses-valley':      ('16-houses-valley.jpg', (0, 0, 1, 1), [640, 1280, 1600], 0.86),
+  'grounds-garden':     ('13-grounds-bulul-garden.jpg', (0, 0, 1, 1), [640, 1280, 1600], 0.86),
+  'welcome-sign':       ('10-welcome-sign.jpg', (0, 0, 1, 1), [640, 1280], 0.88),
+  'viewdeck-railing':   ('15-house-viewdeck-caption.jpg', (0, 160/960, 665/1280, 1), [480, 800], 0.86),
+  'batad-amphitheatre': ('04-batad-terraces-logo.jpg', (0, 0, 1, 850/1200), [800, 1280, 1920], 0.82),
+  'batad-overview':     ('03-batad-overview-logo.jpg', (0, 480/1600, 1, 1), [640, 1200], 0.82),
+  'valley-terraces':    ('05-valley-terraces-logo.jpg', (430/1600, 0, 1, 1), [640, 1170], 0.82),
+  'terraces-green':     ('07-terraces-caption.jpg', (0, 0, 1, 750/960), [800, 1280], 0.84),
+  'waterfall-cairn':    ('08-tapiyah-cairn-caption.jpg', (0, 170/1280, 1, 1), [560, 962], 0.88),
+  'waterfall-gorge':    ('02-tapiyah-falls-logo.jpg', (0, 0, 860/1200, 1), [480, 860], 0.88),
+}
+
+def enhance(im, sat):
+    arr = cv2.cvtColor(np.array(im), cv2.COLOR_RGB2BGR)
+    arr = cv2.fastNlMeansDenoisingColored(arr, None, 3, 3, 5, 15)   # light: compression blocks only
+    im = Image.fromarray(cv2.cvtColor(arr, cv2.COLOR_BGR2RGB))
+    im = ImageEnhance.Color(im).enhance(sat)
+    return im
+
+def save(im, name, w, report):
+    h = round(im.height * w / im.width)
+    r = im.resize((w, h), Image.LANCZOS).filter(ImageFilter.UnsharpMask(radius=1.1, percent=45, threshold=3))
+    big = w >= 800
+    for ext, kw in (('webp', dict(quality=76, method=6)), ('jpg', dict(quality=80, optimize=True, progressive=True))):
+        p = os.path.join(OUT, f'{name}-{w}.{ext}')
+        q = kw['quality']
+        while True:
+            r.save(p, **{**kw, 'quality': q})
+            kb = os.path.getsize(p) / 1024
+            if kb <= (340 if big else 145) or q <= 55: break
+            q -= 5
+        report.append(f'{name}-{w}.{ext}\t{w}x{h}\t{kb:.0f}KB\tq{q}')
+    return h
+
+def main():
+    os.makedirs(OUT, exist_ok=True)
+    report, manifest = [], {}
+    for name, (src, (l, t, rr, b), widths, sat) in JOBS.items():
+        im = ImageOps.exif_transpose(Image.open(os.path.join(SRC, src))).convert('RGB')
+        W, H = im.size
+        im = im.crop((round(l*W), round(t*H), round(rr*W), round(b*H)))
+        im = enhance(im, sat)
+        out = []
+        for w in widths:
+            w = min(w, int(im.width * 1.5))
+            out.append((w, save(im, name, w, report)))
+        manifest[name] = {'sizes': out, 'ratio': f'{im.width}/{im.height}'}
+    with open(os.path.join(OUT, 'manifest.json'), 'w') as f: json.dump(manifest, f, indent=1)
+    print('\n'.join(report))
+
+if __name__ == '__main__':
+    main()
