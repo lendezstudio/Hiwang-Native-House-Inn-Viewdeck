@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lendezstudio.github.io/Hiwang-Native-House-Inn-Viewdeck/sitemap.xml
