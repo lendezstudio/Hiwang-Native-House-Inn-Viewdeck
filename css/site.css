@@ -422,3 +422,9 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--amber); out
 .row-2 { align-items: stretch; }
 .row-2 > .field { display: flex; flex-direction: column; }
 .row-2 > .field > label { flex: 1 0 auto; }
+
+/* Route photos with credits */
+.route-photos { display: grid; gap: 1rem; }
+.photo-credit { font-size: .8rem; color: var(--ink-soft); margin: 0; }
+.photo-credit a { color: inherit; }
+@media (min-width: 861px) { .route-block:not(.solo) > div:first-child { position: sticky; top: 110px; } }
