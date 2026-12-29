@@ -596,3 +596,15 @@ h3 { font-size: clamp(1.3rem, 2vw, 1.6rem); }
 .xp-terms { list-style: none; margin: 0 auto; padding: 0; max-width: 36rem; border-top: 1px solid rgba(50,37,35,.16); }
 .xp-terms li { padding: 1.05rem 0; border-bottom: 1px solid rgba(50,37,35,.16); }
 .xp-terms strong { font-weight: 700; }
+
+/* ---------- Shared editorial touches ---------- */
+.xp-pageintro .wrap { text-align: center; }
+.xp-pageintro h1 { margin-inline: auto; text-wrap: balance; }
+.xp-pageintro .lead { margin-inline: auto; }
+.xp-pageintro .contour.short { margin-inline: auto; }
+.page-intro.xp-pageintro { padding-bottom: clamp(1.5rem, 4vw, 2.5rem); }
+.chips { justify-content: center; }
+.album-group > h2 { text-align: center; text-wrap: balance; }
+h1, h2 { text-wrap: balance; }
+.xp-text .stops { margin-top: .4rem; }
+.honours li { text-wrap: balance; }
