@@ -515,3 +515,7 @@ h3 { font-size: clamp(1.3rem, 2vw, 1.6rem); }
 
 /* Linked photo (source credit via link) */
 .photo-link { display: block; width: 100%; height: 100%; }
+
+/* Photos inside an Explore place */
+.place-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.4rem; }
+.frame img.pos-low { object-position: center 92%; }
