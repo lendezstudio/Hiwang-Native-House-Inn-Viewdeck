@@ -10,3 +10,8 @@ __pycache__/
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# originals showing recognizable guests: keep local only
+assets/original/50-van-guests-caption.jpg
+assets/original/51-tricycle-guests.jpg
+assets/original/52-tricycle-sign-guests.jpg

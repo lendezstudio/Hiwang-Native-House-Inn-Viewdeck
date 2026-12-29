@@ -30,9 +30,8 @@ JOBS = {
   'valley-terraces':    ('05-valley-terraces-logo.jpg', (430/1600, 0, 1, 1), [640, 1170], 0.82),
   'terraces-green':     ('07-terraces-caption.jpg', (0, 0, 1, 750/960), [800, 1280], 0.84),
   'waterfall-cairn':    ('08-tapiyah-cairn-caption.jpg', (0, 170/1280, 1, 1), [560, 962], 0.88),
-  # Wikimedia Commons, openly licensed (credits on tours.html)
-  'hapao-valley':       ('commons-hapao-valley-zwegers.jpg', (0, 0.08, 1, 0.92), [640, 1200, 1600], 0.92),
-  'hapao-terraces':     ('commons-hapao-terraces-roque.jpg', (0, 0.1, 1, 0.9), [640, 1200, 1600], 0.92),
+  'meal-batad':         ('09-batad-meal-caption.jpg', (0, 0.14, 1, 1), [560, 960], 0.88),
+  'van-shuttle':        ('50-van-guests-caption.jpg', (0, 0.12, 0.40, 0.68), [480, 640], 0.88),
   'waterfall-gorge':    ('02-tapiyah-falls-logo.jpg', (0, 0, 860/1200, 1), [480, 860], 0.88),
 }
 

@@ -428,3 +428,81 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--amber); out
 .photo-credit { font-size: .8rem; color: var(--ink-soft); margin: 0; }
 .photo-credit a { color: inherit; }
 @media (min-width: 861px) { .route-block:not(.solo) > div:first-child { position: sticky; top: 110px; } }
+
+/* Equal square house pair on Home */
+.house-pair { grid-template-columns: 1fr 1fr; align-items: stretch; }
+.house-pair .frame:last-child { margin-bottom: 0; }
+
+/* Day visitor and filming cards: one size, button on the baseline */
+.two-col.even { align-items: stretch; }
+.two-col.even > .policy { display: flex; flex-direction: column; align-items: flex-start; }
+.two-col.even > .policy > .btn { margin-top: auto; }
+
+/* Hapao photo attribution, on the photo */
+figure.frame .photo-credit-tag, .frame .photo-credit-tag {
+  position: absolute; right: .5rem; bottom: .5rem; margin: 0; max-width: calc(100% - 1rem);
+  font-size: .7rem; line-height: 1.3; color: #fff; background: rgba(20,16,10,.55);
+  padding: .25rem .55rem; border-radius: 3px; opacity: .85;
+}
+.photo-credit-tag a { color: inherit; }
+
+/* Services row: staggered rise, amber line drawing in, gentle hover */
+.services.stagger .service { position: relative; }
+.services.stagger .service::before {
+  content: ""; position: absolute; top: -1px; left: 0; height: 2px; width: 3rem;
+  background: var(--amber); transform: scaleX(0); transform-origin: left;
+  transition: transform 1.2s var(--ease) .35s;
+}
+.services.stagger .service + .service::before { left: 2rem; }
+.services.stagger .service.in::before { transform: scaleX(1); }
+.services.stagger .service:nth-child(2) { transition-delay: .18s; }
+.services.stagger .service:nth-child(2)::before { transition-delay: .55s; }
+.services.stagger .service:nth-child(3) { transition-delay: .36s; }
+.services.stagger .service:nth-child(3)::before { transition-delay: .75s; }
+.services.stagger .service.fade { transform: translateY(22px); }
+.services.stagger .service.fade.in { transform: none; }
+.services.stagger .service h2, .services.stagger .service h3 { transition: color .4s var(--ease); }
+.services.stagger .service:hover h2, .services.stagger .service:hover h3 { color: var(--terrace-ink); }
+.services.stagger .service:hover::before { width: 5rem; transition: transform 1.2s var(--ease), width .5s var(--ease); }
+.services .text-link { display: inline-block; transition: transform .4s var(--ease); }
+.services .service:hover .text-link { transform: translateX(4px); }
+@media (max-width: 860px) { .services.stagger .service + .service::before { left: 0; } }
+
+/* Gallery page */
+.chips { display: flex; flex-wrap: wrap; gap: .6rem; margin: 0 0 2.5rem; position: sticky; top: 84px; z-index: 5; padding: .8rem 0; background: var(--morning); }
+.chip { font: inherit; font-size: .95rem; font-weight: 600; padding: .55rem 1.2rem; border-radius: 999px; border: 1px solid rgba(50,37,35,.25); background: transparent; color: var(--ink); cursor: pointer; transition: background .3s var(--ease), color .3s var(--ease), border-color .3s var(--ease); }
+.chip:hover { border-color: var(--wood); }
+.chip[aria-pressed="true"] { background: var(--wood); border-color: var(--wood); color: var(--cream); }
+.chip:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+.album-group + .album-group { margin-top: clamp(3rem, 7vw, 5rem); }
+.album-group h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); margin-bottom: 1.4rem; }
+.album { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.4rem 1rem; }
+.album-item { margin: 0; }
+.album-item .frame { aspect-ratio: 1; }
+.album-item figcaption { font-size: .9rem; color: var(--ink-soft); margin-top: .55rem; }
+.album-item .frame img { transition: transform 1.6s var(--ease); }
+.album-item:hover .frame img { transform: scale(1.03); }
+.album-group[hidden] { display: none; }
+@media (max-width: 1000px) { .album { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .album { grid-template-columns: 1fr; } .chips { top: 64px; } }
+
+/* Smaller card headings; prices in Mulish so 0 never reads as O */
+.policy .card-h { font-size: clamp(1.35rem, 2.2vw, 1.65rem); margin-bottom: .6rem; }
+.num { font-family: var(--body); font-weight: 600; letter-spacing: -.01em; }
+
+/* Numbers in Mulish at calmer sizes (Marcellus draws 0 and 1 like O and I) */
+.fact strong { font-family: var(--body); font-weight: 600; font-size: clamp(1.35rem, 2.2vw, 1.7rem); letter-spacing: -.01em; }
+.rate { gap: 2rem; padding: 2rem 2.2rem; }
+.rate .price { font-family: var(--body); font-weight: 600; font-size: clamp(2rem, 4vw, 2.6rem); letter-spacing: -.02em; }
+.rate h2, .rate h3 { font-size: clamp(1.35rem, 2.2vw, 1.65rem); }
+.times div strong { font-family: var(--body); font-weight: 600; font-size: 1.45rem; }
+.route-no { font-family: var(--body); font-weight: 600; font-size: 2rem; }
+
+/* Calmer type scale */
+h1 { font-size: clamp(2.1rem, 4.8vw, 3.6rem); }
+h2 { font-size: clamp(1.7rem, 3.2vw, 2.4rem); }
+h3 { font-size: clamp(1.3rem, 2vw, 1.6rem); }
+.h-sm, h2.h-sm, h3.h-sm { font-size: clamp(1.35rem, 2.2vw, 1.7rem); }
+.big-statement { font-size: clamp(1.5rem, 3vw, 2.3rem); }
+.quote { font-size: clamp(1.35rem, 2.6vw, 1.9rem); }
+.closing h2 { font-size: clamp(1.8rem, 3.6vw, 2.7rem); }
