@@ -32,6 +32,7 @@ JOBS = {
   'waterfall-cairn':    ('08-tapiyah-cairn-caption.jpg', (0, 170/1280, 1, 1), [560, 962], 0.88),
   'meal-batad':         ('09-batad-meal-caption.jpg', (0, 0.14, 1, 1), [560, 960], 0.88),
   'van-shuttle':        ('50-van-guests-caption.jpg', (0, 0.12, 0.40, 0.68), [480, 640], 0.88),
+  'hapao-terraces':     ('commons-hapao-terraces-roque.jpg', (0, 0.1, 1, 0.9), [640, 1200, 1600], 0.92),  # CC BY-SA 4.0, Patrickroque01; credited by link
   'waterfall-gorge':    ('02-tapiyah-falls-logo.jpg', (0, 0, 860/1200, 1), [480, 860], 0.88),
 }
 
