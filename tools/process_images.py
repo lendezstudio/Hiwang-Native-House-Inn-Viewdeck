@@ -39,6 +39,12 @@ JOBS = {
   'noel-dressed-figures':  ('fb-noel-dressed-figures.jpg', (0, 0.08, 1, 0.645), [640, 960, 1200], 0.92),
   'noel-carved-bird':      ('fb-noel-carved-bird.jpg', (0, 0.16, 1, 0.7225), [640, 960], 0.92),
   'noel-granary-carvings': ('fb-noel-granary-carvings.jpg', (0, 0.47, 1, 1), [640, 960], 0.92),
+  'noel-huts':             ('fb-noel-huts.jpg', (0, 0.05, 1, 0.735), [640, 960], 0.92),
+  'noel-carved-wall':      ('fb-noel-carved-wall.jpg', (0.61, 0.1, 1, 0.8), [480, 600], 0.92),
+  'noel-carved-post':      ('fb-noel-carved-post.jpg', (0, 0, 1, 0.535), [640, 960], 0.92),
+  'noel-carved-stone':     ('fb-noel-carved-stone.jpg', (0, 0.39, 1, 1), [640, 960], 0.92),
+  'noel-stone-figure':     ('fb-noel-stone-figure.jpg', (0, 0.16, 1, 0.685), [640, 960], 0.92),
+  'noel-garden-figure':    ('fb-noel-garden-figure.jpg', (0.42, 0.38, 1, 0.85), [480, 880], 0.92),
   'hapao-terraces':     ('commons-hapao-terraces-roque.jpg', (0, 0.1, 1, 0.9), [640, 1200, 1600], 0.92),  # CC BY-SA 4.0, Patrickroque01; credited by link
   'waterfall-gorge':    ('02-tapiyah-falls-logo.jpg', (0, 0, 860/1200, 1), [480, 860], 0.88),
 }

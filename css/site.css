@@ -519,3 +519,28 @@ h3 { font-size: clamp(1.3rem, 2vw, 1.6rem); }
 /* Photos inside an Explore place */
 .place-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.4rem; }
 .frame img.pos-low { object-position: center 92%; }
+
+/* ---------- Explore: jump list, collection grid, place cards, bonfire ---------- */
+.jump-nav { background: var(--dawn); border-bottom: 1px solid rgba(50,37,35,.1); }
+.jump-nav .wrap { display: flex; flex-wrap: wrap; gap: .4rem 1.6rem; padding-block: 1rem; }
+.jump-nav a { font-size: .9rem; font-weight: 600; letter-spacing: .04em; color: var(--ink-soft); text-decoration: none; border-bottom: 1px solid transparent; padding-bottom: 2px; transition: color .4s var(--ease), border-color .4s var(--ease); }
+.jump-nav a:hover, .jump-nav a:focus-visible { color: var(--terrace-ink); border-color: var(--amber); }
+.place { scroll-margin-top: 100px; }
+.place .eyebrow { display: block; margin-bottom: .5rem; }
+.collection-grid { display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: 1fr 1fr; gap: 1rem; aspect-ratio: 16 / 10; margin-top: 1.6rem; }
+.collection-grid .frame { height: 100%; }
+.collection-grid .frame:first-child { grid-row: span 2; }
+@media (max-width: 600px) {
+  .collection-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; aspect-ratio: auto; }
+  .collection-grid .frame:first-child { grid-column: span 2; grid-row: auto; aspect-ratio: 4 / 3; }
+  .collection-grid .frame { aspect-ratio: 1; }
+}
+.place-cards { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.2rem, 3vw, 2rem); padding-top: 2.8rem; border-top: 1px solid rgba(50,37,35,.14); }
+.place-cards .policy { scroll-margin-top: 100px; display: flex; flex-direction: column; align-items: flex-start; }
+.place-cards .tag { font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--terrace-ink); margin-bottom: .6rem; }
+.place-cards .card-note { margin: auto 0 0; padding-top: .8rem; font-size: .95rem; color: var(--ink-soft); }
+@media (max-width: 760px) { .place-cards { grid-template-columns: 1fr; } }
+.bonfire-split { scroll-margin-top: 100px; }
+.bonfire-split .tag { display: inline-block; margin-top: .4rem; font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--amber); }
+.more-link { display: inline-block; margin-top: 1.4rem; }
+#viewdeck.place { border-top: 0; }
