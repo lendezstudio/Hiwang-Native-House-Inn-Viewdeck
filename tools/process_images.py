@@ -35,6 +35,10 @@ JOBS = {
   'bonfire-pit':        ('fb-firepit-hut1.jpg', (0, 0, 1, 0.81), [480, 720], 0.92),
   'living-area-hut1':   ('fb-living-area-hut1.jpg', (0, 0, 1, 0.72), [640, 960], 0.92),
   'living-area-hut3':   ('fb-living-area-hut3.jpg', (0, 0.26, 1, 1), [640, 960], 0.92),
+  'noel-seated-figures':   ('fb-noel-seated-figures.jpg', (0, 0.12, 1, 0.6825), [640, 960, 1200], 0.92),
+  'noel-dressed-figures':  ('fb-noel-dressed-figures.jpg', (0, 0.08, 1, 0.645), [640, 960, 1200], 0.92),
+  'noel-carved-bird':      ('fb-noel-carved-bird.jpg', (0, 0.16, 1, 0.7225), [640, 960], 0.92),
+  'noel-granary-carvings': ('fb-noel-granary-carvings.jpg', (0, 0.47, 1, 1), [640, 960], 0.92),
   'hapao-terraces':     ('commons-hapao-terraces-roque.jpg', (0, 0.1, 1, 0.9), [640, 1200, 1600], 0.92),  # CC BY-SA 4.0, Patrickroque01; credited by link
   'waterfall-gorge':    ('02-tapiyah-falls-logo.jpg', (0, 0, 860/1200, 1), [480, 860], 0.88),
 }
