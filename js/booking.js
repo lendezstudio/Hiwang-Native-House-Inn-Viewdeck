@@ -166,7 +166,7 @@
   function formatMessage(r) {
     return "Hello Hiwang, I would like to request the following:\n\n" +
       rows(r).map(function (x) { return x[0] + ": " + x[1]; }).join("\n") +
-      "\n\nI understand this is a request, not a confirmed booking, and that full payment is needed to confirm and is non-refundable.";
+      "\n\nI understand this is a request, not a confirmed booking, and that complete payment is required before booking confirmation. Payments are non-refundable, except in cases of major typhoons, earthquakes, landslides and wildfires.";
   }
   var channels = {
     whatsapp: function (r) { return "https://wa.me/" + cfg.whatsapp + "?text=" + encodeURIComponent(formatMessage(r)); },
