@@ -19,7 +19,7 @@
 
   var LABELS = {
     need: { stay: "Stay in a native house", tour: "Tour", transfer: "Transfer or shuttle", shoot: "Photoshoot or filming" },
-    route: { "1": "Route 1: Batad", "2": "Route 2: Hapao", "3": "Route 3", combo: "Combine two or more routes" },
+    route: { "1": "Route 1: Batad", "2": "Route 2: Hapao", "3": "Route 3: Bangaan", combo: "Combine two or more routes" },
     service: { airport: "Airport shuttle", rent: "Shuttle for rent", luzon: "Transfer to a point in Luzon" }
   };
 
